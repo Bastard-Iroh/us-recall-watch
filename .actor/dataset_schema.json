@@ -1,0 +1,236 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "description": "Source API identifier: fda_food, fda_drug, fda_device, or cpsc.",
+        "enum": [
+          "fda_food",
+          "fda_drug",
+          "fda_device",
+          "cpsc"
+        ],
+        "nullable": true,
+        "example": "fda_food"
+      },
+      "sourceAgency": {
+        "type": "string",
+        "description": "Issuing US federal agency (FDA or CPSC).",
+        "enum": [
+          "FDA",
+          "CPSC"
+        ],
+        "nullable": true,
+        "example": "FDA"
+      },
+      "recallId": {
+        "type": "string",
+        "description": "Stable cross-source unique recall identifier used for deduplication and diff tracking.",
+        "nullable": true,
+        "example": "fda_food:F-0123-2026"
+      },
+      "recallNumber": {
+        "type": "string",
+        "description": "Official recall number assigned by FDA or CPSC.",
+        "nullable": true,
+        "example": "F-0123-2026"
+      },
+      "eventId": {
+        "type": "string",
+        "description": "FDA recall event ID (null for CPSC records).",
+        "nullable": true,
+        "example": "95123"
+      },
+      "title": {
+        "type": "string",
+        "description": "Short recall headline or concise product title.",
+        "nullable": true,
+        "example": "Example Foods Recalls Organic Granola Bars Due to Undeclared Peanuts"
+      },
+      "productDescription": {
+        "type": "string",
+        "description": "Full description of the recalled product(s).",
+        "nullable": true,
+        "example": "Example Brand Organic Granola Bars, 12 oz boxes, Best By 2027-01-15."
+      },
+      "recallingFirm": {
+        "type": "string",
+        "description": "Name of the recalling firm, manufacturer, importer, or distributor.",
+        "nullable": true,
+        "example": "Example Foods LLC"
+      },
+      "classification": {
+        "type": "string",
+        "description": "FDA recall severity class (Class I, Class II, Class III) or CPSC recall category.",
+        "nullable": true,
+        "example": "Class I"
+      },
+      "hazard": {
+        "type": "string",
+        "description": "Primary safety hazard description (especially populated for CPSC recalls).",
+        "nullable": true,
+        "example": "Undeclared allergen / choking hazard"
+      },
+      "status": {
+        "type": "string",
+        "description": "Current recall status (e.g., Ongoing, Completed, Terminated, Published).",
+        "nullable": true,
+        "example": "Ongoing"
+      },
+      "recallInitiationDate": {
+        "type": "string",
+        "description": "Date the recall was initiated (ISO YYYY-MM-DD).",
+        "nullable": true,
+        "example": "2026-12-01"
+      },
+      "reportDate": {
+        "type": "string",
+        "description": "Date the recall was published or reported by the agency (ISO YYYY-MM-DD).",
+        "nullable": true,
+        "example": "2026-12-10"
+      },
+      "distributionPattern": {
+        "type": "string",
+        "description": "Geographic distribution or retail channels where the recalled product was sold.",
+        "nullable": true,
+        "example": "Nationwide retail distribution in the United States."
+      },
+      "reasonForRecall": {
+        "type": "string",
+        "description": "Agency-stated reason for the recall or defect summary.",
+        "nullable": true,
+        "example": "Potential contamination or undeclared allergen."
+      },
+      "upcs": {
+        "type": "array",
+        "description": "Extracted UPC/GTIN product barcodes associated with the recall, if available.",
+        "items": {
+          "type": "string"
+        },
+        "nullable": true,
+        "example": [
+          "012345678905"
+        ]
+      },
+      "matchedWatchlists": {
+        "type": "array",
+        "description": "Names of configured watchlists that matched this recall.",
+        "items": {
+          "type": "string"
+        },
+        "nullable": true,
+        "example": [
+          "All Recalls"
+        ]
+      },
+      "url": {
+        "type": "string",
+        "description": "Official FDA or CPSC web URL for this recall notice.",
+        "nullable": true,
+        "example": "https://www.cpsc.gov/Recalls/2026/Example-Recall"
+      },
+      "changeType": {
+        "type": "string",
+        "description": "Diff classification compared to saved state: new, updated, or unchanged.",
+        "enum": [
+          "new",
+          "updated",
+          "unchanged"
+        ],
+        "nullable": true,
+        "example": "new"
+      },
+      "contentHash": {
+        "type": "string",
+        "description": "SHA-256 hex digest of core recall fields used for change detection.",
+        "nullable": true,
+        "example": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fetchedAt": {
+        "type": "string",
+        "description": "ISO 8601 UTC timestamp when this record was fetched.",
+        "nullable": true,
+        "example": "2026-12-23T06:00:00.000Z"
+      },
+      "raw": {
+        "type": "object",
+        "description": "Unmodified source JSON object from openFDA or CPSC (populated only when includeRaw is true).",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true,
+        "nullable": true,
+        "example": {}
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Normalized US FDA & CPSC recall alerts",
+      "transformation": {
+        "fields": [
+          "source",
+          "recallNumber",
+          "reportDate",
+          "title",
+          "recallingFirm",
+          "classification",
+          "status",
+          "matchedWatchlists",
+          "changeType",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "recallNumber": {
+            "label": "Recall #",
+            "format": "text"
+          },
+          "reportDate": {
+            "label": "Report Date",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "recallingFirm": {
+            "label": "Recalling Firm",
+            "format": "text"
+          },
+          "classification": {
+            "label": "Class / Severity",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "matchedWatchlists": {
+            "label": "Watchlists",
+            "format": "array"
+          },
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "us-recall-watch",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Monitor US FDA (Food, Drug, Device) and CPSC consumer product recalls with watchlists and diff mode.",
+  "author": "Dylan Hersch",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  }
+}

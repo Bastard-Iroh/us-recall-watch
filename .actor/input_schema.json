@@ -1,0 +1,145 @@
+{
+  "title": "US Recall Watch Input",
+  "description": "Configure which US recall agencies to monitor, date range, watchlists, and diff-mode settings. Free-plan Apify users receive a preview capped at 25 records with saved diff watchlists disabled; upgrade to any paid Apify plan for full results and stateful diff monitoring.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Recall Sources",
+      "type": "array",
+      "description": "US government recall APIs to query. All four sources are keyless public JSON APIs.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "fda_food",
+          "fda_drug",
+          "fda_device",
+          "cpsc"
+        ],
+        "enumTitles": [
+          "FDA Food Enforcement (openFDA)",
+          "FDA Drug Enforcement (openFDA)",
+          "FDA Device Enforcement (openFDA)",
+          "CPSC Consumer Product Recalls"
+        ]
+      },
+      "default": [
+        "fda_food",
+        "fda_drug",
+        "fda_device",
+        "cpsc"
+      ],
+      "prefill": [
+        "fda_food",
+        "fda_drug",
+        "fda_device",
+        "cpsc"
+      ]
+    },
+    "lookbackDays": {
+      "title": "Lookback Days",
+      "type": "integer",
+      "description": "Number of past days to check when Start Date is not set.",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "startDate": {
+      "title": "Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional inclusive start date in YYYY-MM-DD format. Overrides Lookback Days when provided.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "endDate": {
+      "title": "End Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional inclusive end date in YYYY-MM-DD format. Defaults to today (UTC).",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "brands": {
+      "title": "Brands (Quick Watchlist)",
+      "type": "array",
+      "description": "Optional brand or recalling firm names to match (case-insensitive). Used if structured Watchlists are not provided.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "keywords": {
+      "title": "Keywords (Quick Watchlist)",
+      "type": "array",
+      "description": "Optional product or hazard keywords to match (e.g., 'listeria', 'salmonella', 'battery', 'stroller').",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "upcs": {
+      "title": "UPCs / GTINs (Quick Watchlist)",
+      "type": "array",
+      "description": "Optional UPC or GTIN barcode numbers to match against CPSC ProductUPCs and FDA code_info.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "watchlists": {
+      "title": "Structured Watchlists",
+      "type": "array",
+      "description": "Optional array of named watchlists. Each object supports: name (string), brands (string[]), keywords (string[]), categories (string[] — e.g. 'fda_food', 'fda_drug', 'fda_device', 'cpsc'), and upcs (string[]). Each watchlist incurs one 'watchlist-check' event ($0.005).",
+      "editor": "json",
+      "default": [],
+      "prefill": []
+    },
+    "onlyNewOrChanged": {
+      "title": "Only New or Changed Recalls (Diff Mode)",
+      "type": "boolean",
+      "description": "When enabled on a paid Apify plan, compares each recall against saved Key-Value Store state and only outputs and bills for new or updated recalls. Disabled for free-plan users (25-record preview only).",
+      "default": true
+    },
+    "stateStoreName": {
+      "title": "Diff State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist recall hashes between scheduled runs when Diff Mode is enabled. Leave default for automatic persistence across runs.",
+      "editor": "textfield",
+      "default": "us-recall-watch-state"
+    },
+    "stateKey": {
+      "title": "Diff State Record Key",
+      "type": "string",
+      "description": "Record key inside the state Key-Value Store. Use different keys if you run multiple independent schedules.",
+      "editor": "textfield",
+      "default": "RECALL_STATE"
+    },
+    "maxRecords": {
+      "title": "Max Records",
+      "type": "integer",
+      "description": "Maximum number of matching recall records to return per run. Capped at 25 for free-plan users.",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "openFdaApiKey": {
+      "title": "openFDA API Key (Optional)",
+      "type": "string",
+      "description": "Optional free openFDA API key (from open.fda.gov) to raise FDA rate limits from 1,000 to 120,000 requests/day. Leave empty for keyless mode.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "includeRaw": {
+      "title": "Include Raw Source JSON",
+      "type": "boolean",
+      "description": "Include the unmodified FDA or CPSC JSON object in each output item's 'raw' field.",
+      "default": false
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,23 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "US Recall Watch Storage",
+  "description": "Run summary metadata and optional recall diff state.",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Execution metrics, source counts, billing event counts, and free-plan gate status.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    },
+    "recallState": {
+      "title": "Recall Diff State",
+      "description": "Map of recallId to SHA-256 contentHash used by Diff Mode.",
+      "key": "RECALL_STATE",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

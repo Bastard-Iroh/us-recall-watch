@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US Recall Watch Output",
+  "description": "Normalized FDA and CPSC recall records and run summary.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Recall Alerts",
+      "description": "Dataset containing normalized new or updated US recall records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of sources queried, watchlists checked, and records emitted.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}
